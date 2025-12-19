@@ -1,0 +1,229 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    🔧 API DEBUGGING - QUICK REFERENCE                         ║
+║                                                                                ║
+║         Your React Native app now has THREE ways to debug API calls!          ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 OPTION 1: Built-in Debug Screen (EASIEST) ✅
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What it is: 
+  A test tab inside your app to verify Supabase connection in real-time
+
+How to use:
+  1. npm run dev
+  2. Tap "🔧 Debug" tab at the top
+  3. Click "▶️ Run Supabase Test" button
+  4. See all API calls and responses
+
+What it shows:
+  ✓ Is Supabase connected?
+  ✓ How many records in database?
+  ✓ Are you getting data?
+  ✓ Any errors?
+
+Example output:
+  ✅ Supabase client initialized
+  ✅ Table accessible
+  📈 Total records in table: 180000
+  ✅ First record found!
+     Store: Vape Time - Denver
+     Month: FEBRUARY
+  ✅ Found 12 unique months
+  ✅ Found 47 unique stores
+  🎉 ALL TESTS PASSED!
+
+Time to setup: 0 seconds (already in your app!)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 OPTION 2: Console Logs (For Developers)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What it is:
+  Detailed API call logging to the console (like Next.js API routes)
+
+How to view:
+
+  iPhone Simulator:
+    - Shake device (or Cmd+D)
+    - Tap "Show Logs"
+
+  Android Emulator:
+    - Swipe right in Expo Go
+    - Open DevTools
+
+  Web Browser:
+    - npm run web
+    - Press F12 → Console tab
+
+What you'll see:
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📡 [API] Starting getAllMonthlyTrend request
+  📍 Supabase URL: https://nmhkkelxeswoucqcvnos.supabase.co
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  📦 [BATCH 1] Fetching rows 0-999
+  ✅ [BATCH 1] Received 1000 records
+     Sample: Store="Vape Time - Denver", Month="FEBRUARY"
+  📦 [BATCH 2] Fetching rows 1000-1999
+  ✅ [BATCH 2] Received 1000 records
+  ...
+  🎉 [SUCCESS] Fetched total 180000 records in 180 batches
+  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Time to setup: 0 seconds (automatic!)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 OPTION 3: Optional Backend API (Like Next.js API Routes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+What it is:
+  Express.js REST API server (like your Next.js /api routes)
+  Gives you traditional API endpoints you can inspect
+
+Why use it:
+  ✓ Similar to Next.js API routes
+  ✓ Easy to monitor HTTP requests
+  ✓ Can add authentication
+  ✓ Better security
+  ✓ Can add caching/logging
+
+How to setup:
+
+  Step 1: Navigate to backend folder
+    cd backend
+
+  Step 2: Install dependencies
+    npm install
+
+  Step 3: Start server
+    npm start
+
+  Step 4: Test API in browser
+    http://localhost:3000/api/monthly-trend/months
+
+Available endpoints:
+
+  GET /api/health
+    → Check if API is running
+
+  GET /api/monthly-trend
+    → Get all data (paginated)
+
+  GET /api/monthly-trend/months
+    → Get all months
+
+  GET /api/monthly-trend/stores
+    → Get all stores
+
+  GET /api/monthly-trend/by-month/FEBRUARY
+    → Get data for February
+
+  GET /api/monthly-trend/by-store/Vape%20Time%20-%20Denver
+    → Get data for store
+
+  GET /api/monthly-trend/by-month-and-store?month=FEBRUARY&store=Vape%20Time%20-%20Denver
+    → Filter by both month and store
+
+Time to setup: 5-10 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 QUICK DECISION GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Choose based on your needs:
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ "I just want to check if my data is loading"                               │
+│ → Use: Option 1 (Debug Screen) - Click button and see results             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ "I want to see all API calls in real-time as I use the app"               │
+│ → Use: Option 2 (Console Logs) - Watch the console while using app        │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ "I want REST API endpoints like Next.js /api routes"                       │
+│ → Use: Option 3 (Backend API) - Full Express.js server with endpoints     │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ "I want all three - maximum debugging!"                                    │
+│ → Use: All of them! They work together and don't conflict                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔍 COMMON ISSUES & SOLUTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Issue: "Data shows $0 and 0 for everything"
+Solution: 
+  1. Open Debug tab → Click "Run Supabase Test"
+  2. Check if it says ✅ or ❌
+  3. If ❌, see error message
+  4. Check console logs for details
+
+Issue: "Debug test shows error: 'cannot find table'"
+Solution:
+  1. Go to Supabase dashboard
+  2. Check table is named "Bottom to Top" (exact case!)
+  3. Check table has data
+  4. Check RLS policy allows select for anon
+
+Issue: "No months/stores showing up"
+Solution:
+  1. Run Debug test
+  2. Look for "Found X unique months"
+  3. If 0, table may be empty
+  4. Check data in Supabase
+
+Issue: "Backend API won't start"
+Solution:
+  cd backend
+  npm install
+  npm start
+  
+  If port error:
+  PORT=5000 npm start
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📖 FULL DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+For complete guides, see:
+
+  📄 API_DEBUG_GUIDE.md
+     - Full debugging instructions
+     - Network monitoring
+     - API examples
+
+  📄 backend/README.md
+     - Backend API setup
+     - All endpoints documented
+     - Deployment instructions
+
+  📄 README.md
+     - Complete app documentation
+     - Features overview
+     - Troubleshooting
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 TRY IT NOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Quick test (takes 30 seconds):
+
+  1. npm run dev
+  2. Tap "🔧 Debug" tab
+  3. Click "▶️ Run Supabase Test"
+  4. See results!
+
+If all tests pass: ✅ Your app is working perfectly!
+If something fails: 🔴 See error message and debug from there
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+That's it! You now have professional-grade debugging tools.
+
+Questions? Check API_DEBUG_GUIDE.md or reach out! 🎉
